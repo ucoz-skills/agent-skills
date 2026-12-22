@@ -122,7 +122,7 @@ TOKEN_JSON=$(curl -s -X POST https://oauth2.googleapis.com/token \
 ACCESS_TOKEN=$(python -c "import sys,json; print(json.load(sys.stdin)['access_token'])" <<<"$TOKEN_JSON")
 
 curl -s -X POST \
-  "https://googleads.googleapis.com/v18/customers/$GOOGLE_ADS_CUSTOMER_ID/googleAds:searchStream" \
+  "https://googleads.googleapis.com/v26/customers/$GOOGLE_ADS_CUSTOMER_ID/googleAds:searchStream" \
   -H "Authorization: Bearer $ACCESS_TOKEN" \
   -H "developer-token: $GOOGLE_ADS_DEVELOPER_TOKEN" \
   -H "Content-Type: application/json" \
@@ -160,7 +160,7 @@ curl -s -X POST \
 
 ```bash
 curl -s -X POST \
-  "https://googleads.googleapis.com/v18/customers/$GOOGLE_ADS_CUSTOMER_ID/adGroupAds:mutate" \
+  "https://googleads.googleapis.com/v26/customers/$GOOGLE_ADS_CUSTOMER_ID/adGroupAds:mutate" \
   -H "Authorization: Bearer $ACCESS_TOKEN" \
   -H "developer-token: $GOOGLE_ADS_DEVELOPER_TOKEN" \
   -H "Content-Type: application/json" \
