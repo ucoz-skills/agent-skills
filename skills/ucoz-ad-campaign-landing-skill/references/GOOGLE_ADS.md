@@ -89,7 +89,7 @@ ACCESS_TOKEN=$(python -c "import sys,json; print(json.load(sys.stdin)['access_to
 
 ```bash
 curl -s -X POST \
-  "https://googleads.googleapis.com/v18/customers/$GOOGLE_ADS_CUSTOMER_ID/campaigns:mutate" \
+  "https://googleads.googleapis.com/v26/customers/$GOOGLE_ADS_CUSTOMER_ID/campaigns:mutate" \
   -H "Authorization: Bearer $ACCESS_TOKEN" \
   -H "developer-token: $GOOGLE_ADS_DEVELOPER_TOKEN" \
   -H "Content-Type: application/json" \
@@ -100,6 +100,7 @@ curl -s -X POST \
         "advertisingChannelType": "SEARCH",
         "status": "PAUSED",
         "manualCpc": {},
+        "containsEuPoliticalAdvertising": "DOES_NOT_CONTAIN_EU_POLITICAL_ADVERTISING",
         "campaignBudget": "customers/<CUSTOMER_ID>/campaignBudgets/<BUDGET_ID>"
       }
     }]
